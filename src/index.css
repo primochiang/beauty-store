@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Color System: Aura Aesthetics */
+  /* Professional, Trustworthy, High-end - Beige, Muted Gold, Slate */
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --font-sans: 'Noto Sans TC', 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+/* LIGHT MODE - Clean, Bright, Medical but Warm */
+:root {
+  /* Warm White / Cream base */
+  --background: 35 20% 98%;
+  --foreground: 220 15% 25%; /* Dark Slate Grey - softer than black */
+
+  /* Cards - slightly distinct from background */
+  --card: 0 0% 100%;
+  --card-foreground: 220 15% 25%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 15% 25%;
+
+  /* Primary: Muted Bronze / Gold - Luxury & Professional */
+  --primary: 32 40% 55%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Secondary: Soft Sage/Grey - Trust & Calm */
+  --secondary: 150 10% 94%;
+  --secondary-foreground: 150 20% 30%;
+
+  /* Muted: Divider lines, secondary text */
+  --muted: 35 10% 92%;
+  --muted-foreground: 220 5% 50%;
+
+  /* Accent: Subtle highlight */
+  --accent: 32 30% 96%;
+  --accent-foreground: 32 40% 40%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 35 10% 90%;
+  --input: 35 10% 90%;
+  --ring: 32 40% 55%;
+  --radius: 0.5rem;
+
+  --chart-1: 12 76% 61%;
+  --chart-2: 173 58% 39%;
+  --chart-3: 197 37% 24%;
+  --chart-4: 43 74% 66%;
+  --chart-5: 27 87% 67%;
+
+  --sidebar: 35 20% 98%;
+  --sidebar-foreground: 220 15% 25%;
+  --sidebar-primary: 32 40% 55%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 32 30% 96%;
+  --sidebar-accent-foreground: 32 40% 40%;
+  --sidebar-border: 35 10% 90%;
+  --sidebar-ring: 32 40% 55%;
+}
+
+.dark {
+  /* Dark Mode */
+  --background: 220 15% 10%;
+  --foreground: 35 10% 90%;
+
+  --card: 220 15% 14%;
+  --card-foreground: 35 10% 90%;
+
+  --popover: 220 15% 14%;
+  --popover-foreground: 35 10% 90%;
+
+  --primary: 32 40% 65%;
+  --primary-foreground: 220 15% 10%;
+
+  --secondary: 220 15% 20%;
+  --secondary-foreground: 35 10% 90%;
+
+  --muted: 220 15% 20%;
+  --muted-foreground: 220 5% 60%;
+
+  --accent: 220 15% 20%;
+  --accent-foreground: 32 40% 65%;
+
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 220 15% 20%;
+  --input: 220 15% 20%;
+  --ring: 32 40% 65%;
+
+  --chart-1: 220 70% 50%;
+  --chart-2: 160 60% 45%;
+  --chart-3: 30 80% 55%;
+  --chart-4: 280 65% 60%;
+  --chart-5: 340 75% 55%;
+
+  --sidebar: 220 15% 10%;
+  --sidebar-foreground: 35 10% 90%;
+  --sidebar-primary: 32 40% 65%;
+  --sidebar-primary-foreground: 220 15% 10%;
+  --sidebar-accent: 220 15% 20%;
+  --sidebar-accent-foreground: 32 40% 65%;
+  --sidebar-border: 220 15% 20%;
+  --sidebar-ring: 32 40% 65%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight text-foreground/90;
+  }
+}
