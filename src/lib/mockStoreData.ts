@@ -4,6 +4,7 @@ import {
   RefundMethod,
   type StoreOrder,
   type StoreCustomer,
+  type StoreStaff,
   type StoreInfo,
   type StoreDashboardStats,
 } from '@/types/store';
@@ -18,6 +19,155 @@ export const mockStoreInfo: StoreInfo = {
   email: 'contact@aura-aesthetics.tw',
   ownerName: '林美芳',
 };
+
+// Mock 服務人員資料
+export const mockStaff: StoreStaff[] = [
+  {
+    id: 'staff_001',
+    name: '王美麗',
+    phone: '0911-111-111',
+    email: 'wang.meili@aura.tw',
+    avatar: 'https://i.pravatar.cc/150?u=staff1',
+    title: '美甲師',
+    specialties: ['經典美甲', '光療指甲', '手部護理'],
+    isActive: true,
+    weeklyAvailability: {
+      monday: ['10:00', '11:00', '14:00', '15:00', '16:00'],
+      tuesday: ['10:00', '11:00', '14:00', '15:00', '16:00'],
+      wednesday: ['10:00', '11:00', '14:00', '15:00', '16:00'],
+      thursday: ['10:00', '11:00', '14:00', '15:00', '16:00'],
+      friday: ['10:00', '11:00', '14:00', '15:00', '16:00'],
+      saturday: ['10:00', '11:00', '14:00', '15:00'],
+      sunday: [],
+    },
+    totalCustomers: 45,
+    totalOrders: 120,
+    completedOrders: 115,
+    rating: 4.9,
+    reviewCount: 89,
+    joinDate: '2023-03-15',
+    notes: '資深美甲師，擅長法式和日系風格',
+    createdAt: '2023-03-15T09:00:00.000Z',
+    updatedAt: '2025-01-20T10:00:00.000Z',
+  },
+  {
+    id: 'staff_002',
+    name: '林雅婷',
+    phone: '0922-222-222',
+    email: 'lin.yating@aura.tw',
+    avatar: 'https://i.pravatar.cc/150?u=staff2',
+    title: '美容師',
+    specialties: ['臉部護理', '保濕護膚', '深層清潔護理'],
+    isActive: true,
+    weeklyAvailability: {
+      monday: ['09:00', '10:00', '11:00', '14:00', '15:00', '16:00', '17:00'],
+      tuesday: ['09:00', '10:00', '11:00', '14:00', '15:00', '16:00', '17:00'],
+      wednesday: [],
+      thursday: ['09:00', '10:00', '11:00', '14:00', '15:00', '16:00', '17:00'],
+      friday: ['09:00', '10:00', '11:00', '14:00', '15:00', '16:00', '17:00'],
+      saturday: ['10:00', '11:00', '14:00', '15:00'],
+      sunday: ['10:00', '11:00', '14:00', '15:00'],
+    },
+    totalCustomers: 62,
+    totalOrders: 180,
+    completedOrders: 175,
+    rating: 4.8,
+    reviewCount: 142,
+    joinDate: '2022-08-01',
+    notes: '專精臉部護理，有多年SPA經驗',
+    createdAt: '2022-08-01T09:00:00.000Z',
+    updatedAt: '2025-01-18T14:00:00.000Z',
+  },
+  {
+    id: 'staff_003',
+    name: '張睫毛',
+    phone: '0933-333-333',
+    email: 'zhang.jiemao@aura.tw',
+    avatar: 'https://i.pravatar.cc/150?u=staff3',
+    title: '美睫師',
+    specialties: ['日式美睫', '韓式美睫', '睫毛嫁接'],
+    isActive: true,
+    weeklyAvailability: {
+      monday: ['10:00', '11:00', '13:00', '14:00', '15:00', '16:00'],
+      tuesday: ['10:00', '11:00', '13:00', '14:00', '15:00', '16:00'],
+      wednesday: ['10:00', '11:00', '13:00', '14:00', '15:00', '16:00'],
+      thursday: ['10:00', '11:00', '13:00', '14:00', '15:00', '16:00'],
+      friday: ['10:00', '11:00', '13:00', '14:00', '15:00', '16:00'],
+      saturday: [],
+      sunday: [],
+    },
+    totalCustomers: 38,
+    totalOrders: 95,
+    completedOrders: 92,
+    rating: 4.7,
+    reviewCount: 76,
+    joinDate: '2023-06-20',
+    createdAt: '2023-06-20T09:00:00.000Z',
+    updatedAt: '2025-01-15T11:00:00.000Z',
+  },
+  {
+    id: 'staff_004',
+    name: '陳紋繡',
+    phone: '0944-444-444',
+    email: 'chen.wenxiu@aura.tw',
+    avatar: 'https://i.pravatar.cc/150?u=staff4',
+    title: '紋繡師',
+    specialties: ['韓式半永久眉', '霧眉', '飄眉'],
+    isActive: true,
+    weeklyAvailability: {
+      monday: ['10:00', '14:00'],
+      tuesday: ['10:00', '14:00'],
+      wednesday: ['10:00', '14:00'],
+      thursday: ['10:00', '14:00'],
+      friday: ['10:00', '14:00'],
+      saturday: ['10:00', '14:00'],
+      sunday: [],
+    },
+    totalCustomers: 28,
+    totalOrders: 65,
+    completedOrders: 63,
+    rating: 4.9,
+    reviewCount: 58,
+    joinDate: '2023-01-10',
+    notes: '紋繡專家，作品常被客戶分享推薦',
+    createdAt: '2023-01-10T09:00:00.000Z',
+    updatedAt: '2025-01-22T16:00:00.000Z',
+  },
+  {
+    id: 'staff_005',
+    name: '李小美',
+    phone: '0955-555-555',
+    avatar: 'https://i.pravatar.cc/150?u=staff5',
+    title: '美甲師',
+    specialties: ['經典美甲', '凝膠指甲'],
+    isActive: false, // 離職或休假中
+    weeklyAvailability: {},
+    totalCustomers: 15,
+    totalOrders: 35,
+    completedOrders: 34,
+    rating: 4.5,
+    reviewCount: 28,
+    joinDate: '2024-02-01',
+    notes: '目前休假中',
+    createdAt: '2024-02-01T09:00:00.000Z',
+    updatedAt: '2025-01-01T09:00:00.000Z',
+  },
+];
+
+// Helper function for staff
+export function getStaffById(id: string): StoreStaff | undefined {
+  return mockStaff.find((staff) => staff.id === id);
+}
+
+export function getActiveStaff(): StoreStaff[] {
+  return mockStaff.filter((staff) => staff.isActive);
+}
+
+export function getStaffBySpecialty(specialty: string): StoreStaff[] {
+  return mockStaff.filter(
+    (staff) => staff.isActive && staff.specialties.some((s) => s.includes(specialty))
+  );
+}
 
 // 取得日期字串
 const getDateStr = (daysFromNow: number): string => {
@@ -43,6 +193,8 @@ export const mockOrders: StoreOrder[] = [
     customerName: '王小明',
     customerPhone: '0912-345-678',
     customerEmail: 'wang@example.com',
+    staffId: 'staff_001',
+    staffName: '王美麗',
     serviceId: 'svc_001',
     serviceName: '經典美甲',
     serviceCategory: '美甲',
@@ -64,6 +216,8 @@ export const mockOrders: StoreOrder[] = [
     customerName: '李美麗',
     customerPhone: '0923-456-789',
     customerEmail: 'lee@example.com',
+    staffId: 'staff_003',
+    staffName: '張睫毛',
     serviceId: 'svc_002',
     serviceName: '日式美睫',
     serviceCategory: '美睫',
@@ -84,6 +238,8 @@ export const mockOrders: StoreOrder[] = [
     customerId: 'cust_003',
     customerName: '張雅琪',
     customerPhone: '0934-567-890',
+    staffId: 'staff_002',
+    staffName: '林雅婷',
     serviceId: 'svc_003',
     serviceName: '保濕護膚',
     serviceCategory: '臉部護理',
@@ -371,6 +527,7 @@ export const mockCustomers: StoreCustomer[] = [
     lastVisitDate: getDateStr(-1),
     tags: ['常客', '美甲愛好者'],
     notes: '喜歡嘗試新款式，對顏色要求較高',
+    assignedStaffId: 'staff_001',
     createdAt: '2024-03-15T10:00:00.000Z',
     updatedAt: getDateTimeStr(-1),
   },
@@ -391,6 +548,7 @@ export const mockCustomers: StoreCustomer[] = [
     lastVisitDate: getDateStr(-1),
     tags: ['VIP', '美睫專屬'],
     notes: '偏好自然款式',
+    assignedStaffId: 'staff_003',
     createdAt: '2024-05-20T14:30:00.000Z',
     updatedAt: getDateTimeStr(-1),
   },
@@ -409,6 +567,7 @@ export const mockCustomers: StoreCustomer[] = [
     firstVisitDate: '2024-07-10',
     lastVisitDate: getDateStr(-2),
     tags: ['臉部護理'],
+    assignedStaffId: 'staff_002',
     createdAt: '2024-07-10T11:00:00.000Z',
     updatedAt: getDateTimeStr(-2),
   },
@@ -590,4 +749,144 @@ export function getPendingOrders(): StoreOrder[] {
   return mockOrders.filter(
     (order) => order.status === OrderStatus.PENDING_CONFIRMATION
   );
+}
+
+// 服務項目類型
+export interface StoreService {
+  id: string;
+  name: string;
+  category: string;
+  duration: number; // 分鐘
+  price: number;
+  depositRate: number; // 訂金比例 (0-1)
+  description?: string;
+}
+
+// Mock 服務項目
+export const mockServices: StoreService[] = [
+  // 美甲
+  {
+    id: 'svc_001',
+    name: '經典美甲',
+    category: '美甲',
+    duration: 60,
+    price: 1200,
+    depositRate: 0.25,
+    description: '基礎修甲、上色、護理',
+  },
+  {
+    id: 'svc_002',
+    name: '光療指甲',
+    category: '美甲',
+    duration: 90,
+    price: 1800,
+    depositRate: 0.25,
+    description: '持久光療凝膠美甲',
+  },
+  {
+    id: 'svc_006',
+    name: '手部護理',
+    category: '美甲',
+    duration: 45,
+    price: 800,
+    depositRate: 0.25,
+    description: '手部去角質、保濕護理',
+  },
+  // 美睫
+  {
+    id: 'svc_003',
+    name: '日式美睫',
+    category: '美睫',
+    duration: 90,
+    price: 1800,
+    depositRate: 0.3,
+    description: '自然纖長日式嫁接',
+  },
+  {
+    id: 'svc_007',
+    name: '韓式美睫',
+    category: '美睫',
+    duration: 120,
+    price: 2200,
+    depositRate: 0.3,
+    description: '濃密韓式嫁接',
+  },
+  {
+    id: 'svc_008',
+    name: '睫毛嫁接補接',
+    category: '美睫',
+    duration: 60,
+    price: 800,
+    depositRate: 0.25,
+    description: '原有睫毛補接維護',
+  },
+  // 臉部護理
+  {
+    id: 'svc_004',
+    name: '保濕護膚',
+    category: '臉部護理',
+    duration: 75,
+    price: 2500,
+    depositRate: 0.25,
+    description: '深層保濕、臉部按摩',
+  },
+  {
+    id: 'svc_005',
+    name: '深層清潔護理',
+    category: '臉部護理',
+    duration: 90,
+    price: 2800,
+    depositRate: 0.25,
+    description: '深層清潔、粉刺護理',
+  },
+  {
+    id: 'svc_009',
+    name: '抗老緊緻護理',
+    category: '臉部護理',
+    duration: 90,
+    price: 3500,
+    depositRate: 0.3,
+    description: '提拉緊緻、抗皺護理',
+  },
+  // 紋繡
+  {
+    id: 'svc_010',
+    name: '韓式半永久眉',
+    category: '紋繡',
+    duration: 120,
+    price: 8000,
+    depositRate: 0.25,
+    description: '韓式霧眉、自然眉型設計',
+  },
+  {
+    id: 'svc_011',
+    name: '飄眉',
+    category: '紋繡',
+    duration: 150,
+    price: 10000,
+    depositRate: 0.25,
+    description: '仿真毛流飄眉技術',
+  },
+  {
+    id: 'svc_012',
+    name: '美瞳線',
+    category: '紋繡',
+    duration: 90,
+    price: 5000,
+    depositRate: 0.25,
+    description: '隱形眼線、放大雙眼',
+  },
+];
+
+// Helper functions for services
+export function getServiceById(id: string): StoreService | undefined {
+  return mockServices.find((service) => service.id === id);
+}
+
+export function getServicesByCategory(category: string): StoreService[] {
+  return mockServices.filter((service) => service.category === category);
+}
+
+export function getServiceCategories(): string[] {
+  return [...new Set(mockServices.map((service) => service.category))];
 }
