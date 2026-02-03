@@ -5,8 +5,16 @@ import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { type StoreCustomer } from '@/types/store';
 import { formatCurrency, formatShortDate } from '@/lib/refundUtils';
+import { getStaffById, getActiveStaff } from '@/lib/mockStoreData';
 import {
   Phone,
   Mail,
@@ -16,20 +24,25 @@ import {
   AlertTriangle,
   Eye,
   MessageSquare,
+  UserCog,
 } from 'lucide-react';
 
 interface CustomerCardProps {
   customer: StoreCustomer;
   onView?: (customer: StoreCustomer) => void;
   onToggleVIP?: (customer: StoreCustomer, isVIP: boolean) => void;
+  onAssignStaff?: (customer: StoreCustomer, staffId: string | undefined) => void;
 }
 
 export default function CustomerCard({
   customer,
   onView,
   onToggleVIP,
+  onAssignStaff,
 }: CustomerCardProps) {
   const hasWarning = customer.noShowCount > 0 || customer.cancelledOrders > 2;
+  const assignedStaff = customer.assignedStaffId ? getStaffById(customer.assignedStaffId) : null;
+  const activeStaff = getActiveStaff();
 
   return (
     <Card
@@ -132,6 +145,32 @@ export default function CustomerCard({
             <span className="text-muted-foreground">最後造訪</span>
           </div>
           <span>{formatShortDate(customer.lastVisitDate)}</span>
+        </div>
+
+        {/* 指派服務人員 */}
+        <div className="flex items-center justify-between text-sm border-t pt-3">
+          <div className="flex items-center gap-2">
+            <UserCog className="h-4 w-4 text-muted-foreground" />
+            <span className="text-muted-foreground">指派人員</span>
+          </div>
+          <Select
+            value={customer.assignedStaffId || 'none'}
+            onValueChange={(value) => onAssignStaff?.(customer, value === 'none' ? undefined : value)}
+          >
+            <SelectTrigger className="w-[140px] h-8 text-sm">
+              <SelectValue placeholder="選擇人員">
+                {assignedStaff ? assignedStaff.name : '未指派'}
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="none">未指派</SelectItem>
+              {activeStaff.map((staff) => (
+                <SelectItem key={staff.id} value={staff.id}>
+                  {staff.name} ({staff.title})
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
 
         {/* 備註 */}

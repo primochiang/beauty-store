@@ -21,8 +21,8 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import CustomerCard from '@/components/store/CustomerCard';
 import { type StoreCustomer } from '@/types/store';
-import { mockCustomers } from '@/lib/mockStoreData';
-import { formatCurrency, formatShortDate } from '@/lib/refundUtils';
+import { mockCustomers, getStaffById, getActiveStaff } from '@/lib/mockStoreData';
+import { formatCurrency } from '@/lib/refundUtils';
 import {
   Search,
   Star,
@@ -31,6 +31,7 @@ import {
   LayoutGrid,
   List,
   Eye,
+  UserCog,
 } from 'lucide-react';
 
 type FilterType = 'all' | 'vip' | 'warning' | 'new';
@@ -113,6 +114,21 @@ export default function Customers() {
   const handleViewCustomer = (customer: StoreCustomer) => {
     // 可以在這裡打開詳情對話框或導航到客戶詳情頁
     console.log('View customer:', customer);
+  };
+
+  // 處理指派服務人員
+  const handleAssignStaff = (customer: StoreCustomer, staffId: string | undefined) => {
+    setCustomers((prev) =>
+      prev.map((c) =>
+        c.id === customer.id
+          ? {
+              ...c,
+              assignedStaffId: staffId,
+              updatedAt: new Date().toISOString(),
+            }
+          : c
+      )
+    );
   };
 
   return (
@@ -234,6 +250,7 @@ export default function Customers() {
           customers={filteredCustomers}
           onView={handleViewCustomer}
           onToggleVIP={handleToggleVIP}
+          onAssignStaff={handleAssignStaff}
         />
       ) : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -243,6 +260,7 @@ export default function Customers() {
               customer={customer}
               onView={handleViewCustomer}
               onToggleVIP={handleToggleVIP}
+              onAssignStaff={handleAssignStaff}
             />
           ))}
         </div>
@@ -292,13 +310,17 @@ interface CustomerTableViewProps {
   customers: StoreCustomer[];
   onView?: (customer: StoreCustomer) => void;
   onToggleVIP?: (customer: StoreCustomer, isVIP: boolean) => void;
+  onAssignStaff?: (customer: StoreCustomer, staffId: string | undefined) => void;
 }
 
 function CustomerTableView({
   customers,
   onView,
   onToggleVIP,
+  onAssignStaff,
 }: CustomerTableViewProps) {
+  const activeStaff = getActiveStaff();
+
   return (
     <div className="border rounded-lg overflow-hidden">
       <Table>
@@ -308,7 +330,7 @@ function CustomerTableView({
             <TableHead>聯絡方式</TableHead>
             <TableHead>訂單統計</TableHead>
             <TableHead>累計消費</TableHead>
-            <TableHead>最後造訪</TableHead>
+            <TableHead>指派人員</TableHead>
             <TableHead>VIP</TableHead>
             <TableHead className="text-right">操作</TableHead>
           </TableRow>
@@ -317,6 +339,7 @@ function CustomerTableView({
           {customers.map((customer) => {
             const hasWarning =
               customer.noShowCount > 0 || customer.cancelledOrders > 2;
+            const assignedStaff = customer.assignedStaffId ? getStaffById(customer.assignedStaffId) : null;
             return (
               <TableRow key={customer.id}>
                 <TableCell>
@@ -395,9 +418,31 @@ function CustomerTableView({
                   </p>
                 </TableCell>
                 <TableCell>
-                  <p className="text-sm">
-                    {formatShortDate(customer.lastVisitDate)}
-                  </p>
+                  <Select
+                    value={customer.assignedStaffId || 'none'}
+                    onValueChange={(value) => onAssignStaff?.(customer, value === 'none' ? undefined : value)}
+                  >
+                    <SelectTrigger className="w-[130px] h-8 text-sm">
+                      <SelectValue>
+                        {assignedStaff ? (
+                          <div className="flex items-center gap-1">
+                            <UserCog className="h-3 w-3" />
+                            {assignedStaff.name}
+                          </div>
+                        ) : (
+                          <span className="text-muted-foreground">未指派</span>
+                        )}
+                      </SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="none">未指派</SelectItem>
+                      {activeStaff.map((staff) => (
+                        <SelectItem key={staff.id} value={staff.id}>
+                          {staff.name} ({staff.title})
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </TableCell>
                 <TableCell>
                   <Switch

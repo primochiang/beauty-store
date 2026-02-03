@@ -32,6 +32,8 @@ export interface StoreOrder {
   customerName: string;
   customerPhone: string;
   customerEmail?: string;
+  staffId?: string; // 指派的服務人員
+  staffName?: string; // 服務人員姓名
   serviceId: string;
   serviceName: string;
   serviceCategory: string;
@@ -71,6 +73,31 @@ export interface StoreCustomer {
   firstVisitDate: string;
   lastVisitDate: string;
   tags: string[];
+  notes?: string;
+  assignedStaffId?: string; // 指派的服務人員
+  createdAt: string;
+  updatedAt: string;
+}
+
+// 服務人員介面
+export interface StoreStaff {
+  id: string;
+  name: string;
+  phone: string;
+  email?: string;
+  avatar?: string;
+  title: string; // 職稱，如「美甲師」、「美容師」
+  specialties: string[]; // 專長服務
+  isActive: boolean; // 是否在職
+  weeklyAvailability: {
+    [key: string]: string[]; // 每週可用時段，如 { monday: ['10:00', '11:00', ...] }
+  };
+  totalCustomers: number; // 服務客戶數
+  totalOrders: number; // 總訂單數
+  completedOrders: number; // 完成訂單數
+  rating: number; // 評分 (1-5)
+  reviewCount: number; // 評價數量
+  joinDate: string; // 入職日期
   notes?: string;
   createdAt: string;
   updatedAt: string;
