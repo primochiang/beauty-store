@@ -45,7 +45,6 @@ export default function OrderCard({
 }: OrderCardProps) {
   const isPending = order.status === OrderStatus.PENDING_CONFIRMATION;
   const isUpcoming = order.status === OrderStatus.UPCOMING;
-  const isCompleted = order.status === OrderStatus.COMPLETED;
   const isCancelled =
     order.status === OrderStatus.CANCELLED_BY_CUSTOMER ||
     order.status === OrderStatus.CANCELLED_BY_STORE ||

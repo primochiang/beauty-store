@@ -10,9 +10,6 @@ import { OrderStatus, type StoreOrder } from '@/types/store';
 import {
   mockOrders,
   mockDashboardStats,
-  getTodayOrders,
-  getPendingOrders,
-  getUpcomingOrders,
 } from '@/lib/mockStoreData';
 import { formatCurrency, getRelativeDateLabel } from '@/lib/refundUtils';
 import {
@@ -34,8 +31,6 @@ export default function Dashboard() {
 
   const stats = mockDashboardStats;
 
-  // 計算今日訂單
-  const todayOrders = useMemo(() => getTodayOrders(), []);
   const pendingOrders = useMemo(
     () => orders.filter((o) => o.status === OrderStatus.PENDING_CONFIRMATION),
     [orders]
